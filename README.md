@@ -1,3 +1,40 @@
+TVET intervention typology navigator (Version 2)
+
+A single HTML file that opens in any modern browser. It needs no installation and no internet connection (fonts fall back to system fonts when offline). All data are embedded in the file.
+
+What it shows
+The Version 2 typology: 3 pillars, 10 domains, 24 intervention types, and 20 sub-types.
+All 527 studies from the evidence gap map (510 impact evaluations, 17 systematic reviews), re-placed in Version 2 types.
+37 attributes in nine groups (A to I), with definitions, values, relevance by type, and study counts.
+For each type: definition, inclusions, boundaries with neighbouring types, mechanism, reference definition, an illustrative example, the attributes that apply, and a profile of its studies.
+How to use it
+Browse the tree on the left, or use the buttons on each page to drill down. Counts show impact evaluations plus systematic reviews.
+Filter by attribute with the bar under the search box. Pick an attribute, pick a value, and press Add. Several values of one attribute work as alternatives. Different attributes combine. The tree counts update.
+Click a bar in a profile card to add that value as a filter.
+Open the Attributes tab for definitions, values, the relevance matrix, and coverage.
+Click a study to see its Version 2 types, Version 1 codes, attributes, abstract, and coding note.
+Use "Coding to verify" in the status filter to see studies whose placement needs a human check, and why.
+How studies were placed in Version 2
+
+Each study's Version 1 codes were mapped to Version 2 types through the crosswalk in the Version 2 workbook. Where one Version 1 code split across several Version 2 types (for example employer-provided training, financial literacy, and the two financing and governance sub-types), the study was assigned from its coding note and abstract and flagged. The flags and reasons appear in the study detail.
+
+How attributes were populated (see the workbook for definitions)
+Source	Attributes
+Evidence gap map fields	H1 region, H2 income group, H3 fragility and conflict, A3 age, A4 gender (with title scan), A5 equity, B1 technical content, B2 core skills, C1 delivery mode, C3 duration, D1 provider (coarse), D2 formality, I2 multi-arm
+Derived from the Version 2 type or Version 1 coding	A1, F3, E1, E2, F1, G1, D4, D7, C4, I1, I3, I4
+Keyword scan of titles, abstracts, and coding notes (draft)	A6, C2, D5, D6, D8, E3, H4, and gaps in A2 and A3
+Not yet coded	B3 occupational sector, D3 education level, F2 level of reform, F4 actors
+
+Each attribute is either always coded for a type (central to it) or coded when reported (recorded only where the study gives the information). Studies without a value appear as "Not reported" in the profiles, and that count is not "no". Scanned values are drafts and should be spot-checked before use in analysis.
+
+Known limits
+The evidence gap map records delivery mode, duration, and provider type more coarsely than the Version 2 value lists. The navigator uses the evidence gap map categories for C1 (in person, digital, blended), C3 (four duration bands), and D1 (six provider groups).
+Type 3.5.2 (skills needs anticipation and labour market alignment) is new and has no studies.
+Studies with several Version 2 types appear under each one, so type counts add up to more than 527.
+Companion files
+
+TVET_SR_intervention_typology_v2.docx and TVET_SR_intervention_typology_v2.xlsx.
+##
 TVET intervention typology navigator
 
 tvet_typology_navigator.html is a self-contained, interactive tool for exploring 3ie's TVET "Learning for Earning" intervention typology (3 pillars, 12 domains, 30 categories, 46 sub-types) and how all 527 records in the evidence gap map (510 impact evaluations, 17 systematic reviews) are classified against it.
