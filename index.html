@@ -178,6 +178,19 @@ footer{flex-shrink:0;background:var(--paper);border-top:1px solid var(--line);pa
 .ov-dom ul{list-style:none;margin:4px 0 0 0;padding:0;}
 .ov-dom li{padding:3px 0 3px 4px;font-size:13.5px;cursor:pointer;}
 @media(max-width:1100px){.ov-grid{grid-template-columns:1fr;}}
+
+.about-toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px 0;}
+.about-toc a{font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;}
+.about-toc a:hover{background:#eef2f7;}
+.about-list{margin:0 0 14px 0;padding-left:20px;}
+.about-list li{font-size:15px;line-height:1.65;margin-bottom:6px;color:var(--ink);}
+.about-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 16px 0;}
+.about-levels .lv{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;}
+.about-levels .lv b{font-size:15px;}
+.about-levels .lv span{font-size:13px;color:#555;}
+.about-terms dt{font-weight:700;font-size:14.5px;margin-top:10px;}
+.about-terms dd{margin:2px 0 0 0;font-size:14.5px;line-height:1.6;}
+.about-wrap a{color:#1F3864;}
 </style>
 </head>
 <body>
@@ -468,27 +481,102 @@ function renderOverview(){
 
 // ---------------- about ----------------
 function renderAbout(){
+  const cnt = l => DATA.nodes.filter(x=>x.level===l).length;
+  const pill = DATA.nodes.filter(x=>x.level==='pillar');
+  const grp = DATA.groups.map(g=>`<li><b>${g.code}. ${g.label}.</b> ${g.desc}</li>`).join('');
   document.getElementById('content').innerHTML = `<div class="about-wrap">
     <h2>About this typology</h2>
-    <div class="def">What it is, how Version 2 was built, and how to find your way around it.</div>
-    <h3>What changed in Version 2</h3>
-    <p>Version 2 replaces Version 1. It follows the reviewers' comments, which the team sorted into a comment tracker with an action plan. Interventions are now defined by what is delivered. Who receives them, what they teach, how they are delivered, who provides them, and the setting are recorded as <b>attributes</b> rather than as separate categories. The result is ${DATA.nodes.filter(x=>x.level==='pillar').length} pillars, ${DATA.nodes.filter(x=>x.level==='domain').length} domains, ${DATA.nodes.filter(x=>x.level==='type').length} intervention types, ${DATA.nodes.filter(x=>x.level==='subtype').length} sub-types, and ${DATA.attrs.length} attributes in nine groups.</p>
-    <div class="about-steps">
-      <div class="about-step"><span class="tag tag-human">Human</span><p>Collected and sorted reviewer comments into a tracker, and decided for each whether to act, respond, or skip.</p></div>
-      <div class="about-step"><span class="tag tag-ai">AI</span><p>Drafted Version 2 (Word and Excel) from the tracker, with a crosswalk from every Version 1 code.</p></div>
-      <div class="about-step"><span class="tag tag-ai">AI</span><p>Moved each of the ${DATA.meta.n} studies to Version 2 types by applying the crosswalk. Where a Version 1 code split across several types, the study was assigned from its coding note and abstract and flagged <span class="tag tag-verify">To verify</span>. ${DATA.meta.verify} studies carry at least one flag.</p></div>
-      <div class="about-step"><span class="tag tag-ai">AI</span><p>Populated attributes from three sources: fields in the evidence gap map, the Version 2 type and Version 1 coding, and a keyword scan of titles, abstracts, and coding notes. Scanned values are drafts, and coverage differs by attribute (see the Attributes tab).</p></div>
-      <div class="about-step"><span class="tag tag-human">Human</span><p>To do: check flagged studies, spot-check the draft attributes, and update the definitions in the Version 2 workbook if the evidence gap map granularity is kept for delivery mode, duration, and provider type.</p></div>
+    <div class="def">${DATA.meta.version}, ${DATA.meta.date}. A classification of technical and vocational education and training (TVET) interventions, with the ${DATA.meta.n} evaluations and reviews classified against it.</div>
+
+    <nav class="about-toc">
+      <a href="#ab-what">What it is</a><a href="#ab-project">The project</a><a href="#ab-structure">How it is structured</a><a href="#ab-use">How to use it</a><a href="#ab-navigate">Navigating the tool</a><a href="#ab-process">How it was built</a><a href="#ab-limits">Limits</a><a href="#ab-terms">Key terms</a>
+    </nav>
+
+    <h3 id="ab-what">What the typology is</h3>
+    <p>This typology is a shared way of describing and sorting TVET interventions. TVET covers programmes that build practical, job-related skills, such as vocational courses, apprenticeships, and the systems that govern and fund them. Studies describe these programmes in many different ways. The typology gives each kind of intervention one clear name, one definition, and one place, so that evidence about similar programmes can be found, counted, and compared.</p>
+    <p>It does three things:</p>
+    <ul class="about-list">
+      <li><b>Classifies interventions.</b> Every intervention is placed in a type according to <i>what is delivered</i>, for example a voucher, an apprenticeship, or a quality assurance system.</li>
+      <li><b>Describes them with attributes.</b> Who takes part, what is taught, how long it lasts, who provides it, and where it happens are recorded separately as attributes, so a type is never split by characteristics that cut across it.</li>
+      <li><b>Links to the evidence.</b> Each of the ${DATA.meta.n} studies is classified, so for any type you can see which studies evaluate it and what they look like.</li>
+    </ul>
+    <p>The typology describes interventions only. It does not say whether an intervention works. It is a map of what has been studied, not a verdict on effectiveness.</p>
+
+    <h3 id="ab-project">The project behind it</h3>
+    <p>The typology was developed by the Sustainable Development Working Group of METIUS, a consortium of 3ie, PACE, and ACRES, as part of the TVET Policy Scale Review. The review brings together evidence on what works, and for whom, in TVET, with a focus on low- and middle-income countries. The typology gives the review a common structure for its evidence base, so that its findings can be organised around clear and consistent types of intervention.</p>
+    <p>The evidence base is an evidence gap map (EGM) of TVET studies: ${DATA.meta.nie} impact evaluations and ${DATA.meta.nsr} systematic reviews. An evidence gap map is a searchable overview of existing studies, organised so that readers can see where evidence is plentiful and where it is thin.</p>
+    <p>${DATA.meta.version.replace(' (draft)','')} follows a first version that was circulated for comment. Reviewers sent comments on the first version, and the team used them to revise the typology. The main changes are described under <a href="#ab-process">How it was built</a>.</p>
+
+    <h3 id="ab-structure">How it is structured</h3>
+    <p>The typology has four levels, plus attributes that cut across them.</p>
+    <div class="about-levels">
+      <div class="lv"><b>${cnt('pillar')} pillars</b><span>The broadest groups.</span></div>
+      <div class="lv"><b>${cnt('domain')} domains</b><span>Themes within a pillar.</span></div>
+      <div class="lv"><b>${cnt('type')} intervention types</b><span>The main unit of classification.</span></div>
+      <div class="lv"><b>${cnt('subtype')} sub-types</b><span>Used only where types differ in how they work.</span></div>
     </div>
-    <h3>How to navigate</h3>
+    <p>The three pillars are:</p>
+    <ul class="about-list">${pill.map(p=>`<li><b>${p.label}.</b> ${p.definition}</li>`).join('')}</ul>
+    <p>Each page in the typology shows a <b>definition</b>, optionally a note (<b>NB</b>) on related points that are not part of the definition, what the type <b>includes</b>, where its <b>boundary</b> lies with neighbouring types, an <b>illustrative example</b> from the evidence base, and a <b>profile</b> of its studies.</p>
+    <p><b>Attributes.</b> ${DATA.attrs.length} attributes, in nine groups, describe the interventions and studies in more detail:</p>
+    <ul class="about-list about-groups">${grp}</ul>
+    <p>Not every attribute applies to every type. Each attribute is marked <b>Always coded</b> for the types where it should always be recorded, or <b>Coded when reported</b> where it is recorded only if the study reports it. Where a study does not report an attribute, the tool shows <b>Not reported</b>, so that a gap is never read as a negative.</p>
+    <p><b>Studies with several types.</b> A study that evaluates a package of components is classified under each type it contains and is tagged <b>Multi-component</b>. For that reason, the study counts under the types add up to more than the total number of studies.</p>
+
+    <h3 id="ab-use">How the typology can be used</h3>
+    <ul class="about-list">
+      <li><b>Find evidence.</b> See which studies evaluate a type of intervention, and filter them by population, delivery, duration, provider, or region.</li>
+      <li><b>Spot gaps and clusters.</b> Compare how many studies sit under each type, and how many do not report key attributes.</li>
+      <li><b>Describe programmes consistently.</b> Use the definitions and boundaries to classify new studies, programmes, or policy options in the same way.</li>
+      <li><b>Frame a synthesis or a policy discussion.</b> Use the types and attributes to scope a review question or to explain what a programme does and does not include.</li>
+    </ul>
+
+    <h3 id="ab-navigate">Navigating the tool</h3>
+    <p>The tool has four tabs along the top and a search and filter panel on the left.</p>
     <div class="about-howto"><ul>
-      <li><b>Browse the tree</b> on the left: pillars, domains, intervention types, and sub-types. Each page shows the definition, what it includes, its boundaries with neighbouring types, an example, and a profile of its studies.</li>
-      <li><b>Filter by attribute</b> with the bar under the search box. Choose an attribute, a value, and press Add. Values within one attribute are alternatives, and different attributes combine. Tree counts update to match.</li>
-      <li><b>Open the Attributes tab</b> for definitions, values, study counts, and the types where each attribute applies.</li>
-      <li><b>Click a study row</b> for its types, Version 1 codes, attributes with their source, abstract, and coding note. Studies tagged <span class="tag tag-verify">To verify</span> show why.</li>
-      <li><b>Search</b> by title, author, country, study number, or code (for example voucher, Kenya, or 3.1.1).</li>
+      <li><b>Typology overview.</b> A one-page picture of the three pillars with their domains and intervention types. Click any item to open its page.</li>
+      <li><b>Browse typology.</b> The full tree on the left (pillars, domains, intervention types, and sub-types), with the number of studies beside each item. Click an item to see its definition, example, profile, and study list. Clicking a study row opens its types, earlier codes, attributes, abstract, and coding note. Studies marked <span class="tag tag-verify">To verify</span> show the reason.</li>
+      <li><b>Attributes.</b> Definitions, values, and study counts for each attribute, and the types where it applies.</li>
+      <li><b>About this typology.</b> This page.</li>
+      <li><b>Search.</b> Type a title, author, country, study number, or code (for example <i>voucher</i>, <i>Kenya</i>, or <i>3.1.1</i>) into the search box. The tree and list narrow to matches. The three drop-down lists beside the search box filter by record type (impact evaluation or systematic review), number of components, and coding status (for example To verify).</li>
+      <li><b>Filter by attribute.</b> Under the search box, choose an attribute and a value, then press Add. Values within one attribute are alternatives, and different attributes combine. The counts in the tree update to match. Remove a filter to widen the results again.</li>
+      <li><b>Profiles.</b> On each type page, the bars show how the type's studies spread across attribute values, including <b>Not reported</b>. Click a bar to filter the studies below.</li>
     </ul></div>
+    <p><b>A quick start.</b> Open <i>Typology overview</i>, pick a type that interests you, read its definition and boundary, then use an attribute filter (for example region or population) to narrow its studies and open one to read its abstract.</p>
+
+    <h3 id="ab-process">How it was built</h3>
+    <p>The first version was developed by the working group from the evidence base and refined with a set of guiding principles: types are defined by what is delivered, are mutually exclusive, and are kept at a consistent level of detail. After review, the team collected the comments, grouped them into action points, decided on a response to each, and revised the typology. The main changes were that business and entrepreneurship training became an attribute rather than a separate type, work-based learning was split by formal and informal arrangements, and skills anticipation was given its own type. The steps, and who carried them out, were:</p>
+    <div class="about-steps">
+      <div class="about-step"><span class="tag tag-human">Human</span><p>Collected and sorted reviewer comments, and decided for each whether to act, respond, or set it aside.</p></div>
+      <div class="about-step"><span class="tag tag-ai">AI</span><p>Drafted the revised typology from those decisions, with a crosswalk from every earlier code.</p></div>
+      <div class="about-step"><span class="tag tag-human">Human</span><p>Reviewed the draft and directed the changes.</p></div>
+      <div class="about-step"><span class="tag tag-ai">AI</span><p>Moved each of the ${DATA.meta.n} studies to the revised types using the crosswalk. Where an earlier code split across several types, the study was assigned from its coding note and abstract and flagged <span class="tag tag-verify">To verify</span>. ${DATA.meta.verify} studies carry at least one flag.</p></div>
+      <div class="about-step"><span class="tag tag-ai">AI</span><p>Drafted attribute values from three sources: fields in the evidence gap map, the earlier coding, and a keyword scan of titles, abstracts, and coding notes.</p></div>
+      <div class="about-step"><span class="tag tag-human">Human</span><p>To do: check flagged studies and spot-check the drafted attributes.</p></div>
+    </div>
+
+    <h3 id="ab-limits">Limits to keep in mind</h3>
+    <ul class="about-list">
+      <li><b>Draft status.</b> Study classifications and attribute values were migrated by rule, not recoded from the full texts. Treat them as drafts until the flagged studies are checked.</li>
+      <li><b>Attribute coverage varies.</b> Some attributes are reported by few studies. Always read the <b>Not reported</b> bar next to a profile.</li>
+      <li><b>Coarser detail for some attributes.</b> Delivery mode, duration, and provider type follow the evidence gap map categories, which are less detailed than the typology's definitions.</li>
+      <li><b>Empty types.</b> Some types have no studies yet. They stay in the typology so that future evidence has a place.</li>
+      <li><b>Not an effectiveness ranking.</b> A larger number of studies shows where evidence exists, not which approach works better.</li>
+    </ul>
+
+    <h3 id="ab-terms">Key terms</h3>
+    <dl class="about-terms">
+      <dt>Evidence gap map (EGM)</dt><dd>A structured overview of existing studies that shows where evidence exists and where it is missing.</dd>
+      <dt>Impact evaluation (IE)</dt><dd>A study that measures the effect of an intervention by comparing outcomes with and without it.</dd>
+      <dt>Systematic review (SR)</dt><dd>A review that searches for and synthesises the evidence on a question using a set method. Reviews are counted separately and are not tagged multi-component.</dd>
+      <dt>Intervention type</dt><dd>A named kind of programme or policy, defined by what it delivers.</dd>
+      <dt>Attribute</dt><dd>A characteristic recorded alongside the type, such as the group targeted or the length of the programme.</dd>
+      <dt>Multi-component</dt><dd>A study whose intervention combines two or more types.</dd>
+      <dt>Multi-arm</dt><dd>A study that compares more than one version of an intervention against a comparison group.</dd>
+      <dt>To verify</dt><dd>A flag showing that a classification was assigned from limited information and needs checking against the full study.</dd>
+    </dl>
   </div>`;
+  document.querySelectorAll('.about-toc a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}));
 }
 
 // ---------------- content ----------------
